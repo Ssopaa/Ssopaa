@@ -49,7 +49,7 @@ Computer Science Undergraduate · GPA **4.13 / 4.5** (Major 4.2)
 | Scope | Technologies and evidence |
 |---|---|
 | **Deployed / maintained** | **FastAPI, Python, CLIP, K-Means, MySQL** — INPOSE clustering/inference/user affinity; **React, TypeScript, Vite, Vercel** — KU Welfare Web frontend and operations |
-| **Implemented in projects / research** | **YOLOv8, PyTorch, OpenCV** — Trash is YOLO, ARAKON, Roadkill; **TensorFlow / PyTorch** — DNN research; **Next.js, Zustand** — CampusForm |
+| **Implemented in projects / research** | **YOLOv8, PyTorch, OpenCV** — Trash is YOLO, ARAKON; **TensorFlow / PyTorch** — DNN research; **Next.js, Zustand** — CampusForm |
 | **Benchmarked / validated offline** | **SigLIP 2, DINOv2, LightGBM, PCA** — INPOSE feed recommendation |
 
 ---
