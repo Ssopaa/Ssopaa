@@ -138,29 +138,6 @@ A defense-reconnaissance AI that detects camouflaged/occluded military targets (
 </td></tr>
 </table>
 
-### Roadkill Detection Assist System
-
-<table width="100%">
-<tr><td width="850">
-
-`Team (AI role)` · `Agentic dev`
-
-An AI-assisted traffic-control system that pre-screens road snapshots for animals/carcasses so operators only review images that need a human decision. Built through a controlled agentic-AI workflow.
-
-**My role** — Owned the AI pipeline: YOLOv8 training on 67,275 images (3 classes), a data-existence verification gate, a two-stage confidence threshold (0.3 detect / 0.6 alert), and the inference→webhook alert pipeline.
-
-- Validation **mAP@50 0.994**; honest external test (12 imgs) → precision 1.0, recall 0.67
-- Rejected the LLM's single-threshold design for a two-stage detect/alert split tuned on held-out data
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![YOLOv8](https://img.shields.io/badge/YOLOv8-00FFFF?style=flat-square&logo=yolo&logoColor=black)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-
-**[Details →](projects/roadkill-detection.md)**
-
-</td></tr>
-</table>
-
 ### Digital Image Processing — Classical CV
 
 <table width="100%">
