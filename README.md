@@ -61,7 +61,7 @@ Computer Science Undergraduate · GPA **4.13 / 4.5** (Major 4.2)
 <table width="100%">
 <tr><td width="850">
 
-`Capstone` · `Team — sole AI dev` · `Core ML deployed · Feed recommender offline-validated`
+`Capstone` · `Team — sole AI dev` · `Core ML deployed · Feed recommender in live A/B test`
 
 An AI/ML system for the live service [**Inpose**](https://inpose.co/) — clusters feed images by visual semantics and models each user's taste to power personalized **feed and job-post recommendations**.
 
@@ -72,6 +72,7 @@ An AI/ML system for the live service [**Inpose**](https://inpose.co/) — cluste
 - Behavior-weighted user affinity module (view/like/comment/scrap), deployed with **FastAPI**
 - **Feed recommender (Oct–Nov 2026):** benchmarked CLIP with/without PCA, **SigLIP 2**, and DINOv2 on ~430K feeds; developed a SigLIP 2 · K=1000 + **LightGBM** user × cluster recommender using contact data.
 - In offline time-split evaluation, top-500 feed lists covered **1.08 vs 0.76** future contacts per user against the latest-first baseline (**+42%**, paired bootstrap 95% CI above 0); top-50 clusters captured **30.1%**
+- **Live A/B test (Dec 2026):** now deployed and split-tested on real traffic — per click, the AI feed reaches a **5.3% vs 4.3%** click→contact rate (p=0.17, not yet significant) while surfacing far older content (median 4.8d vs 0.1d); latest-first still wins on likes (6.3% vs 3.8%, p<0.01). Test ongoing.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)

@@ -16,14 +16,14 @@ The system has three parts:
 
 ### Status & roadmap
 
-Semantic clustering, real-time inference, and user–cluster preference mapping are **deployed**. The Oct–Nov 2026 feed recommender is **validated offline and not yet integrated into the live feed**. Job-post recommendation is planned.
+Semantic clustering, real-time inference, and user–cluster preference mapping are **deployed**. The feed recommender was validated offline and is now **live in a production A/B test** against the latest-first feed (see below). Job-post recommendation is planned.
 
 | Component | Status |
 |-----------|--------|
 | Feed image clustering (CLIP + K-Means) | ✅ Deployed |
 | Real-time cluster inference (FastAPI) | ✅ Deployed |
 | User–cluster preference mapping | ✅ Deployed |
-| Feed recommender (SigLIP 2 · K=1000 · LightGBM) | ✅ Offline-validated · integration pending |
+| Feed recommender (SigLIP 2 · K=1000 · LightGBM) | ✅ Deployed · live A/B test running |
 | Job-post recommendation | Roadmap |
 
 ## Architecture
@@ -136,9 +136,22 @@ Taste-ranking inside clusters repeatedly surfaced older popular feeds. Latest-fi
 ### Final design
 The model scores all 1,000 clusters for each user → the top 50 clusters split 500 feed slots by predicted share → each cluster is filled with its newest feeds (max 2 per creator, excluding already-seen feeds and already-contacted users).
 
+### 5. Live A/B test (Dec 2026)
+The recommender is now deployed and split-tested against the existing latest-first feed on real traffic. Because impressions aren't logged, outcomes are measured **per feed-tab click** (what happened within 10 minutes of a click): clicked feed → contacting the creator, liking, or scrapping. The headline metric is **click → contact within 10 min**; significance is from a two-proportion test.
+
+| Per-click outcome | AI recommender | Latest-first | Significance |
+|---|---|---|---|
+| **Click → contact (10 min)** | **5.3%** | 4.3% | not yet significant (p = 0.17) |
+| Click → like | 3.8% | **6.3%** | significant (p < 0.01) |
+| Click → scrap | 0.3% | **0.8%** | borderline (p = 0.07) |
+
+The AI feed also surfaces **much older content** — median age of clicked feeds ≈ **4.8 days** vs **0.1 days** for latest-first — yet reaches a directionally **higher contact rate**, the metric that matters for a matching service, while latest-first wins on lightweight signals (like/scrap). The contact-rate edge is **not yet statistically significant**, so the test is still running to gather more data.
+
+*Read honestly: this is an early, ongoing A/B result — contact rate favors the recommender but hasn't cleared significance, and the recency trade-off is explicit.*
+
 ## My role
 
-Sole AI developer on the capstone team. Designed and implemented the full ML system **single-handedly** — embedding extraction, the algorithm-selection study, the clustering pipeline, the real-time inference server (FastAPI), the user-affinity mapping module, and its production deployment — and then the feed recommendation layer: label design from contact logs, embedding/K benchmarks, LightGBM modeling, and the time-split evaluation framework.
+Sole AI developer on the capstone team. Designed and implemented the full ML system **single-handedly** — embedding extraction, the algorithm-selection study, the clustering pipeline, the real-time inference server (FastAPI), the user-affinity mapping module, and its production deployment — and then the feed recommendation layer: label design from contact logs, embedding/K benchmarks, LightGBM modeling, the time-split evaluation framework, and the live production A/B test.
 
 ## Tech stack
 
